@@ -1,7 +1,7 @@
 version: "3"
 services:
   redis:
-    privileged: true
+    #privileged: true
     restart: always
     image: redis
     container_name: s-redis
