@@ -1,0 +1,17 @@
+{
+  "bind": "0.0.0.0",
+  "port": 9000,
+  "log_dir": "/app/logs",
+  "timeout": 1800,
+  "token": "改成一段足够长的随机字符串（openssl rand -hex 24）",
+  "repos": {
+    "chengjiaxiongkf/linux-job": {
+      "secret": "同上，或在 GitLab webhook 里单独填的 Secret Token",
+      "branch": "master",
+      "workdir": "/repos/linux-job",
+      "script": "/scripts/deploy-linux-job.sh",
+      "args": [],
+      "timeout": 1800
+    }
+  }
+}

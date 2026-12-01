@@ -1,0 +1,41 @@
+# GitLab 推送 -> 自动执行部署脚本
+# 部署前：cp app/config.example.json app/config.json 并改掉 token
+services:
+  gitlab-webhook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gitlab-webhook:1.0
+    container_name: gitlab-webhook
+    restart: always
+    ports:
+      - "9000:9000"            # 对外暴露，建议前置 nginx 做 https + IP 白名单
+    environment:
+      - TZ=Asia/Shanghai
+      - CONFIG_FILE=/app/config.json
+      - LOG_DIR=/app/logs
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock   # 让容器内能执行 docker compose
+      - ./app/config.json:/app/config.json:ro       # 含 token，不入库
+      - ./scripts:/scripts:ro                       # 部署脚本
+      - ./logs:/app/logs                            # 每次执行的日志
+      - ${CODE_DIR:-/data/code}:/repos              # 宿主机上的代码仓库目录，脚本里用 /repos/xxx 访问
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - webhook-network
+
+networks:
+  webhook-network:
+    driver: bridge
+
+# 若要与现有 nginx 共用网络（nginx 走 host 模式时不需要），改成：
+# networks:
+#   webhook-network:
+#     external: true
+#     name: nginxcertbot_web-network
