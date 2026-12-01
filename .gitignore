@@ -38,3 +38,7 @@ docker-compose/nacos/volumes/conf/application.properties
 # webhook 服务（含 token 的真实配置不入库，模板见 config.example.json）
 docker-compose/webhook/app/config.json
 docker-compose/webhook/logs/
+
+# python 缓存
+__pycache__/
+*.pyc

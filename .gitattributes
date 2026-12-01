@@ -1,0 +1,3 @@
+# 部署脚本必须在 Linux 容器里执行，强制 LF 换行，
+# 避免 Windows 检出后被 core.autocrlf 转成 CRLF 导致 bash 报错
+docker-compose/webhook/** text eol=lf
