@@ -32,3 +32,9 @@ hs_err_pid*
 docker-compose/ubuntu-xrdp/data/
 logs/
 application.properties
+docker-compose/nacos/docker-compose.yml
+docker-compose/nacos/volumes/conf/application.properties
+
+# webhook 服务（含 token 的真实配置不入库，模板见 config.example.json）
+docker-compose/webhook/app/config.json
+docker-compose/webhook/logs/
