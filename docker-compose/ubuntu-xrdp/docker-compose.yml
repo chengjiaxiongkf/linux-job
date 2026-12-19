@@ -9,7 +9,8 @@ services:
     environment:
       - PUID=1000           # 宿主用户ID（一般为1000）
       - PGID=1000           # 宿主组ID
-      - TZ=Asia/Shanghai
+      # - TZ=Asia/Shanghai
+      - TZ=America/Los_Angeles # 美国太平洋时区
     volumes:
       - ./data/vpn1/config:/config
     devices:
@@ -28,5 +29,6 @@ services:
       - 223.5.5.5
       - 119.29.29.29
     extra_hosts:                    # 写死机场 IP，xray 连服务器时彻底不依赖 DNS，打破死锁
-      - "ss.sampras.vip:23.184.200.89"
+    #  - "ss.sampras.vip:23.184.200.89"
+      - "ss4.sampras.vip:23.184.200.35"
     shm_size: 2gb
