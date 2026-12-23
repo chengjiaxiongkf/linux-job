@@ -1,0 +1,18 @@
+[Unit]
+Description=GX10 vLLM cluster node (head/worker 由 /etc/gx10-cluster-qwen4.conf 决定)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/gx10-vllm-qwen4-run.sh
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=180
+LimitMEMLOCK=infinity
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
