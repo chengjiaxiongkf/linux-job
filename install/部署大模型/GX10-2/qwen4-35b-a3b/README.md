@@ -116,7 +116,7 @@ curl http://192.168.100.10:8001/v1/chat/completions \
 | `HEAD_IP` | `192.168.100.10` | head IP（两台都填它） |
 | `PEER_SSH` | `root@192.168.100.11` | 对端 ssh，仅 `gx10-qwen4-ctl.sh` 用 |
 | `NCCL_IFNAME` | 空 | 绑定 NCCL/Gloo 网卡，跨机通信异常时填实际网卡名 |
-| `MAX_MODEL_LEN` | `65536` | 上下文长度；**首次建议先改 `32768` 验证**，再拉长 |
+| `MAX_MODEL_LEN` | `1048576` | 上下文长度，默认原生最大 1M；OOM 或太慢时下调 |
 | `GPU_MEM_UTIL` | `0.75` | 统一内存分配比例 |
 | `KV_CACHE_DTYPE` | `fp8` | 避免 SM121 NVFP4 补丁问题 |
 | `SPECULATIVE_CONFIG` | MTP-3 | 投机解码配置 |
@@ -139,7 +139,7 @@ sudo systemctl restart gx10-vllm-qwen4  # 单机重启（跨机需两边都重�
 
 - **worker 启动报连不上 master / TCPStore 超时**：确认 head 已起、两台 `HEAD_IP:29501` 互通；
   `NCCL_IFNAME` 填互联/管理网卡名，确认防火墙放行 29501 与 8001。
-- **显存/内存不足（OOM）**：先降 `MAX_MODEL_LEN`（如 `32768`）或 `GPU_MEM_UTIL`（如 `0.65`）。
+- **显存/内存不足（OOM）**：先降 `MAX_MODEL_LEN`（如 `262144`/`131072`）或 `GPU_MEM_UTIL`（如 `0.65`）。
 - **PLE 表加载超时**：调大 `VLLM_PLE_OFFLOAD_READY_TIMEOUT`（默认 1800 秒）。
 - **`--attention-config.indexer_kv_dtype` 报参数错误**：改成
   `--attention-config '{"indexer_kv_dtype":"fp8"}'` 通过 `VLLM_EXTRA_ARGS` 传入。
